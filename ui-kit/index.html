@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Biblioteca de componentes UI para un sistema de gestión de rescates animales.">
+  <title>Design System | Rescate Animal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="brand" href="#" aria-label="Rescate Animal, inicio">
+        <span class="brand-mark" aria-hidden="true">♥</span>
+        <span>Rescate<span class="brand-light">Animal</span></span>
+      </a>
+      <span class="header-tag">Biblioteca de componentes UI</span>
+    </div>
+  </header>
+
+  <main class="container page-content">
+    <section class="intro">
+      <p class="eyebrow">DESIGN SYSTEM · UI KIT</p>
+      <h1>Componentes para cuidar mejor</h1>
+      <p class="intro-text">Una colección de elementos visuales reutilizables para el sistema de gestión de rescates animales.</p>
+    </section>
+
+    <section class="showcase" aria-labelledby="buttons-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">01 · ACCIONES</p><h2 id="buttons-title">Botones</h2></div>
+        <p>Acciones principales, secundarias y destructivas.</p>
+      </div>
+      <div class="component-panel button-row">
+        <button class="btn btn-primary" type="button">Registrar rescate</button>
+        <button class="btn btn-secondary" type="button">Ver registros</button>
+        <button class="btn btn-danger" type="button">Eliminar registro</button>
+      </div>
+    </section>
+
+    <section class="showcase" aria-labelledby="forms-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">02 · DATOS</p><h2 id="forms-title">Formulario</h2></div>
+        <p>Campos con etiquetas visibles y estados de foco.</p>
+      </div>
+      <form class="component-panel form-grid">
+        <div class="form-field">
+          <label for="animal-name">Nombre del animal</label>
+          <input id="animal-name" name="animal-name" type="text" placeholder="Ej. Luna">
+        </div>
+        <div class="form-field">
+          <label for="animal-type">Tipo de animal</label>
+          <select id="animal-type" name="animal-type">
+            <option value="">Selecciona una opción</option>
+            <option>Perro</option>
+            <option>Gato</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="form-field form-field-wide">
+          <label for="rescue-location">Lugar del rescate</label>
+          <input id="rescue-location" name="rescue-location" type="text" placeholder="Ej. Parque central">
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="button">Guardar información</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="showcase" aria-labelledby="cards-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">03 · INFORMACIÓN</p><h2 id="cards-title">Tarjetas de animales</h2></div>
+        <p>Tarjetas para presentar los datos principales de cada caso.</p>
+      </div>
+      <div class="card-grid">
+        <article class="animal-card">
+          <div class="animal-visual animal-visual-peach" aria-hidden="true"><span>🐕</span></div>
+          <div class="animal-card-content">
+            <div class="card-topline"><span class="badge badge-high">Urgencia alta</span><span class="case-number">#RS-001</span></div>
+            <h3>Max</h3>
+            <p class="animal-description">Perro · Encontrado en el parque central.</p>
+            <div class="animal-details"><span>Edad estimada</span><strong>2 años</strong></div>
+            <div class="animal-details"><span>Estado</span><strong>En evaluación</strong></div>
+            <button class="btn btn-secondary btn-full" type="button">Ver detalles</button>
+          </div>
+        </article>
+        <article class="animal-card">
+          <div class="animal-visual animal-visual-blue" aria-hidden="true"><span>🐈</span></div>
+          <div class="animal-card-content">
+            <div class="card-topline"><span class="badge badge-medium">Urgencia media</span><span class="case-number">#RS-002</span></div>
+            <h3>Mishi</h3>
+            <p class="animal-description">Gato · Encontrado cerca de una vivienda.</p>
+            <div class="animal-details"><span>Edad estimada</span><strong>8 meses</strong></div>
+            <div class="animal-details"><span>Estado</span><strong>En observación</strong></div>
+            <button class="btn btn-secondary btn-full" type="button">Ver detalles</button>
+          </div>
+        </article>
+        <article class="animal-card">
+          <div class="animal-visual animal-visual-green" aria-hidden="true"><span>🐶</span></div>
+          <div class="animal-card-content">
+            <div class="card-topline"><span class="badge badge-low">Urgencia baja</span><span class="case-number">#RS-003</span></div>
+            <h3>Rocky</h3>
+            <p class="animal-description">Perro · Reportado por un vecino.</p>
+            <div class="animal-details"><span>Edad estimada</span><strong>4 años</strong></div>
+            <div class="animal-details"><span>Estado</span><strong>En recuperación</strong></div>
+            <button class="btn btn-secondary btn-full" type="button">Ver detalles</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="showcase" aria-labelledby="badges-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">04 · ESTADOS</p><h2 id="badges-title">Alertas y etiquetas</h2></div>
+        <p>Indicadores visuales para reconocer la prioridad de cada caso.</p>
+      </div>
+      <div class="component-panel badge-showcase">
+        <div class="badge-example"><span class="badge badge-high">Alta</span><span>Requiere atención prioritaria</span></div>
+        <div class="badge-example"><span class="badge badge-medium">Media</span><span>Requiere seguimiento</span></div>
+        <div class="badge-example"><span class="badge badge-low">Baja</span><span>Puede esperar atención programada</span></div>
+        <div class="badge-example"><span class="badge badge-success">Rescatado</span><span>Animal bajo cuidado</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">Design System · Sistema de Gestión de Rescates · Proyecto académico</div>
+  </footer>
+</body>
+</html>
