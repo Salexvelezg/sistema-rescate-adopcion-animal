@@ -1,53 +1,57 @@
-# Sistema de Control de Rescate y Adopción Animal
+# Design System - Sistema de Gestión de Rescates
 
-## Descripción del proyecto
+Biblioteca de componentes UI reutilizables desarrollada con HTML5 y CSS3 puro.
 
-Este proyecto consiste en el diseño de un sistema informático para gestionar el rescate, la atención veterinaria y la adopción responsable de animales. Busca organizar la información de los casos, facilitar la asignación de voluntarios y dar seguimiento al proceso de adopción.
+## Contenido
 
-## Objetivo general
+- `index.html`: demostración de botones, formulario, tarjetas y badges.
+- `style.css`: variables CSS, estilos base, componentes y reglas responsive.
 
-Diseñar un sistema que permita organizar y controlar los procesos de rescate y adopción animal mediante requisitos definidos, diagramas UML y patrones de diseño de software.
+## Cómo ejecutar
 
-## Objetivos específicos
+1. Descarga o clona el proyecto.
+2. Abre la carpeta en Visual Studio Code.
+3. Abre `index.html` en el navegador. También puedes usar la extensión Live Server.
+4. Modifica las variables de `:root` en `style.css` para adaptar la paleta de colores.
 
-- Identificar el problema y definir los requisitos funcionales y no funcionales.
-- Representar la estructura y el comportamiento del sistema mediante diagramas UML.
-- Documentar patrones de diseño aplicables al sistema.
-- Utilizar Git y GitHub para gestionar versiones y organizar el trabajo mediante Gitflow.
+## Componentes disponibles
 
-## Documentación
+### Botones
 
-- `docs/introduccion.md`: introducción y objetivos.
-- `docs/analisis-requisitos.md`: análisis del problema y requisitos.
-- `docs/patrones-diseno.md`: patrones de diseño utilizados.
-- `docs/gitflow.md`: estrategia de trabajo con ramas.
-- `docs/diagramas/casos-de-uso.puml`: diagrama de casos de uso.
-- `docs/diagramas/diagrama-clases.puml`: diagrama de clases.
-- `docs/diagramas/diagrama-secuencia.puml`: diagrama de secuencia.
+Usa la clase base `btn` junto con un modificador:
 
-## Patrones de diseño documentados
+- `btn btn-primary`: acción principal.
+- `btn btn-secondary`: acción secundaria.
+- `btn btn-danger`: acción destructiva.
 
-- **Singleton:** centraliza la gestión de casos.
-- **Observer:** permite notificar cambios a los interesados.
-- **Factory Method:** facilita la creación de expedientes según el tipo de animal.
-- **MVC:** organiza la aplicación en modelo, vista y controlador.
+### Formularios
 
-## Control de versiones
+Agrupa cada control dentro de `form-field`. Cada `input` debe tener un `label` asociado mediante `for` e `id`. Los estados `:hover` y `:focus` están definidos en CSS.
 
-Se utiliza Gitflow con las siguientes ramas:
+### Tarjetas
 
-- `main`: versión estable del proyecto.
-- `develop`: integración de los avances.
-- `feature/documentacion`: desarrollo de la documentación y los diagramas.
+Usa `animal-card` como contenedor. Dentro puedes incluir `animal-visual`, `animal-card-content`, datos del animal y botones.
 
-## Estado del proyecto
+### Badges
 
-Actualmente se encuentra en la fase de diseño y documentación. Los requisitos, patrones de diseño y diagramas UML están documentados.
+- `badge badge-high`: urgencia alta.
+- `badge badge-medium`: urgencia media.
+- `badge badge-low`: urgencia baja.
+- `badge badge-success`: estado positivo.
 
-## Tecnologías y herramientas
+## Personalización
 
-- Git
-- GitHub
-- UML
-- PlantUML
-- Markdown
+Los colores, tipografía, radios y sombras están centralizados en `:root` al inicio de `style.css`. Cambia esos valores para mantener una identidad visual consistente.
+
+## Accesibilidad y adaptación
+
+- Se utiliza `lang="es"` y etiquetas semánticas.
+- Los campos tienen etiquetas asociadas.
+- Los botones tienen estados de foco visibles.
+- Los colores se acompañan de texto para comunicar los estados.
+- La página se adapta a pantallas pequeñas mediante media queries.
+- Se respeta la preferencia `prefers-reduced-motion`.
+
+## Tecnologías
+
+HTML5 y CSS3, sin frameworks ni librerías externas.

@@ -1,0 +1,463 @@
+
+/* 1. Variables globales */
+:root {
+  --color-primary: #256b5b;
+  --color-primary-dark: #1b5145;
+  --color-secondary: #e8a45b;
+  --color-danger: #c94f55;
+  --color-success: #287a55;
+  --color-warning: #b7791f;
+  --color-text: #24332f;
+  --color-muted: #71807b;
+  --color-background: #f5f8f6;
+  --color-surface: #ffffff;
+  --color-border: #dce6e1;
+
+  --font-base: "Segoe UI", Roboto, Arial, sans-serif;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --shadow-card: 0 8px 24px rgba(29, 61, 49, 0.08);
+  --focus-ring: 0 0 0 3px rgba(37, 107, 91, 0.2);
+}
+
+/* 2. Reinicio y modelo de caja */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-base);
+  color: var(--color-text);
+  background: var(--color-background);
+  line-height: 1.6;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.container {
+  width: min(1120px, calc(100% - 40px));
+  margin-inline: auto;
+}
+
+/* 3. Encabezado y presentación */
+.site-header {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header-content {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-primary);
+  text-decoration: none;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: white;
+  background: var(--color-primary);
+  border-radius: 12px;
+}
+
+.brand-light {
+  color: var(--color-secondary);
+}
+
+.header-tag, .case-number {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+.page-content {
+  padding-block: 54px 72px;
+}
+
+.intro {
+  max-width: 700px;
+  margin-bottom: 54px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--color-primary);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+h1, h2, h3, p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 12px;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+}
+
+.intro-text {
+  max-width: 610px;
+  margin-bottom: 0;
+  color: var(--color-muted);
+  font-size: 1.05rem;
+}
+
+/* 4. Secciones de demostración */
+.showcase {
+  margin-top: 42px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 18px;
+}
+
+.section-heading h2 {
+  margin-bottom: 0;
+  font-size: 1.55rem;
+}
+
+.section-heading > p {
+  max-width: 390px;
+  margin-bottom: 3px;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.component-panel {
+  padding: 26px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+/* 5. Botones: una clase base y modificadores */
+.btn {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  text-align: center;
+  transition: background-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--color-secondary);
+  outline-offset: 3px;
+}
+
+.btn-primary {
+  color: #fff;
+  background: var(--color-primary);
+}
+
+.btn-primary:hover {
+  background: var(--color-primary-dark);
+}
+
+.btn-secondary {
+  color: var(--color-primary);
+  background: #edf5f1;
+  border-color: #cfe1d8;
+}
+
+.btn-secondary:hover {
+  background: #dfeee7;
+}
+
+.btn-danger {
+  color: #fff;
+  background: var(--color-danger);
+}
+
+.btn-danger:hover {
+  background: #a93d44;
+}
+
+.btn-full {
+  width: 100%;
+  margin-top: 18px;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* 6. Formularios */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.form-field-wide, .form-actions {
+  grid-column: 1 / -1;
+}
+
+.form-field label {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.form-field input, .form-field select {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 13px;
+  color: var(--color-text);
+  background: #fff;
+  border: 1px solid #cbd8d1;
+  border-radius: var(--radius-sm);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.form-field input::placeholder {
+  color: #9aa7a1;
+}
+
+.form-field input:hover, .form-field select:hover {
+  border-color: var(--color-primary);
+}
+
+.form-field input:focus, .form-field select:focus {
+  border-color: var(--color-primary);
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-start;
+}
+
+/* 7. Tarjetas de animales */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.animal-card {
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.animal-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(29, 61, 49, 0.13);
+}
+
+.animal-visual {
+  display: grid;
+  min-height: 150px;
+  place-items: center;
+}
+
+.animal-visual span {
+  font-size: 4.2rem;
+}
+
+.animal-visual-peach { background: #fae9dc; }
+.animal-visual-blue { background: #e4eff5; }
+.animal-visual-green { background: #e4f0e7; }
+
+.animal-card-content {
+  padding: 20px;
+}
+
+.card-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.animal-card h3 {
+  margin-bottom: 4px;
+  font-size: 1.35rem;
+}
+
+.animal-description {
+  min-height: 48px;
+  margin-bottom: 16px;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.animal-details {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 8px;
+  border-top: 1px solid #edf1ee;
+  font-size: 0.82rem;
+}
+
+.animal-details span {
+  color: var(--color-muted);
+}
+
+/* 8. Badges o etiquetas de estado */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.badge-high {
+  color: #a33239;
+  background: #fde8e8;
+}
+
+.badge-medium {
+  color: #946014;
+  background: #fff2d8;
+}
+
+.badge-low {
+  color: #246b49;
+  background: #e2f3e8;
+}
+
+.badge-success {
+  color: #245e83;
+  background: #e3f0f8;
+}
+
+.badge-showcase {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.badge-example {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+/* 9. Pie de página */
+.site-footer {
+  padding-block: 24px;
+  color: #dce9e3;
+  background: #203d34;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* 10. Diseño adaptable */
+@media (max-width: 800px) {
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 560px) {
+  .container {
+    width: min(100% - 28px, 1120px);
+  }
+
+  .header-content {
+    min-height: 66px;
+  }
+
+  .header-tag {
+    display: none;
+  }
+
+  .page-content {
+    padding-block: 38px 52px;
+  }
+
+  .intro {
+    margin-bottom: 38px;
+  }
+
+  .component-panel {
+    padding: 18px;
+  }
+
+  .form-grid, .card-grid, .badge-showcase {
+    grid-template-columns: 1fr;
+  }
+
+  .button-row {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .button-row .btn {
+    width: 100%;
+  }
+}
+
+/* Respeta la preferencia del usuario por menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
